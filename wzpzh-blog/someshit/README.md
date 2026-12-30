@@ -1,6 +1,6 @@
-# 个人博客（Markdown 文章版）
+# 个人博客（SHIT）
 
-这是一个 GitHub Pages 静态博客。**以后写文章只需要新建 `.md` 文件，不需要编辑 JavaScript。**
+这是一个 GitHub Pages 静态博客。**压根没建完，正在等待GPT额度刷新ing**
 
 ## 文件结构
 
