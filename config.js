@@ -9,6 +9,8 @@ const SITE_CONFIG = {
     social: [
         { name: "GitHub", url: "https://github.com/wzpzhQAQ" },
         { name: "X", url: "https://x.com/wzpzh1212" },
+        { name: "Bilibili", url: "https://space.bilibili.com/3546630716393495" },
+        { name: "Youtube", url: "https://www.youtube.com/@wzpzh" },
         { name: "Gmail", url: "mailto:wzpzh8888@gmail.com" },
         { name: "outlook", url: "mailto:wzpzh2024@outlook.com" },
     ],
