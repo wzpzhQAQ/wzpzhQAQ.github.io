@@ -8,7 +8,9 @@ const SITE_CONFIG = {
     // 社交链接
     social: [
         { name: "GitHub", url: "https://github.com/wzpzhQAQ" },
-        { name: "Email", url: "mailto:wzpzh8888@gmail.com" }
+        { name: "X", url: "https://x.com/wzpzh1212" },
+        { name: "Gmail", url: "mailto:wzpzh8888@gmail.com" },
+        { name: "outlook", url: "mailto:wzpzh2024@outlook.com" },
     ],
 
     // 项目展示
