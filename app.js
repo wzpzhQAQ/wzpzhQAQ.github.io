@@ -14,8 +14,6 @@ function updateClock() {
 }
 setInterval(updateClock, 1000);
 updateClock();
-setInterval(updateClock, 1000);
-updateClock();
 
 const contentEl = document.getElementById('content');
 
