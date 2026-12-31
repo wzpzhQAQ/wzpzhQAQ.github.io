@@ -15,32 +15,19 @@ body {
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
-    
-    /* 新增这三行：让整个页面变成垂直弹性布局，最小高度等于屏幕高度 */
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
 .container {
-    width: 100%;        /* 新增：防止弹性布局下宽度缩水 */
+    width: 100%;
     max-width: 960px;
     margin: 0 auto;
     padding: 0 24px 40px;
-    flex: 1;            /* 核心：内容少时自动撑满剩余高度，把 footer 推到最底部 */
+    flex: 1;
     display: flex;
     flex-direction: column;
-}
-
-/* 页脚：横线贯穿全屏 */
-footer {
-    width: 100%;
-    margin-top: auto;   /* 确保紧贴底部 */
-    padding: 24px 32px;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    font-size: 0.85rem;
-    color: var(--muted);
 }
 
 /* 头部导航：左边缘与下面内容严格对齐，底部横线贯穿全屏 */
@@ -108,6 +95,14 @@ main { flex: 1; }
     white-space: pre-line;
 }
 
+/* 电脑端保持简介行不自动折行 */
+@media (min-width: 601px) {
+    .bio {
+        white-space: pre;
+        width: max-content;
+    }
+}
+
 .social a {
     display: inline-block;
     margin-right: 16px;
@@ -153,10 +148,10 @@ main { flex: 1; }
 .back-btn { display: inline-block; margin-bottom: 20px; cursor: pointer; color: var(--muted); font-size: 0.9rem; }
 .back-btn:hover { color: var(--text); }
 
-/* 页脚：横线贯穿全屏 */
+/* 页脚：内容少时贴底，横线贯穿全屏 */
 footer {
     width: 100%;
-    margin-top: 64px;
+    margin-top: auto;
     padding: 24px 32px;
     border-top: 1px solid var(--border);
     text-align: center;
