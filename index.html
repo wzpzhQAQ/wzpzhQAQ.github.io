@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Loading...</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入 CommonMark 兼容的 marked.js -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- 引入不蒜子真实访问统计 -->
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航与动态时钟 -->
+        <header>
+            <nav>
+                <a href="#" data-tab="home" class="active">主页</a>
+                <a href="#" data-tab="projects">项目</a>
+                <a href="#" data-tab="posts">博客</a>
+                <a href="#" data-tab="notes">笔记</a>
+            </nav>
+            <div id="live-clock" class="clock">00:00:00</div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main id="content">
+            <!-- 内容将由 app.js 动态渲染 -->
+        </main>
+
+        <!-- 页脚与全站真实访问统计 -->
+        <footer>
+            <div class="stats">
+                <span id="busuanzi_container_site_pv">访问量 <span id="busuanzi_value_site_pv">-</span></span>
+                <span class="divider">·</span>
+                <span id="busuanzi_container_site_uv">访客数 <span id="busuanzi_value_site_uv">-</span></span>
+            </div>
+            <p id="footer-text"></p>
+        </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
