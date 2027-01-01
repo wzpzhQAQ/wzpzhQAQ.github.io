@@ -5,8 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="page-title">Loading...</title>
     <link rel="stylesheet" href="style.css">
+    <!-- 代码高亮样式（GitHub 风格） -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
     <!-- 引入 CommonMark 兼容的 marked.js -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- 引入 highlight.js -->
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
     <!-- 引入不蒜子真实访问统计 -->
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </head>
@@ -38,6 +42,12 @@
         </div>
         <p id="footer-text"></p>
     </footer>
+
+    <!-- 快捷导航按钮：回到顶部 & 回到上次阅读位置 -->
+    <div class="float-actions" aria-label="页面跳转">
+        <button id="btn-back-pos" class="float-btn" type="button" title="回到上次阅读位置" style="display: none;">↩ 上次位置</button>
+        <button id="btn-scroll-top" class="float-btn" type="button" title="回到页面最上面">↑ 顶部</button>
+    </div>
 
     <script src="config.js"></script>
     <script src="app.js"></script>

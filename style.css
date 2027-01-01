@@ -125,6 +125,46 @@ main { flex: 1; }
 .project-card p { color: var(--muted); font-size: 0.95rem; margin: 6px 0; }
 .tech-tag { font-size: 0.8rem; color: var(--muted); font-family: monospace; }
 
+/* 分类与标签筛选栏 */
+.filter-bar {
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.filter-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-right: 4px;
+}
+.filter-chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.filter-chip:hover {
+    color: var(--text);
+    background: var(--hover);
+}
+.filter-chip.active {
+    color: var(--bg);
+    background: var(--text);
+    border-color: var(--text);
+}
+
 /* 文章与笔记列表 */
 .post-item {
     display: flex;
@@ -136,6 +176,29 @@ main { flex: 1; }
 }
 .post-item:hover .post-title { text-decoration: underline; }
 .post-date { font-size: 0.85rem; color: var(--muted); font-family: monospace; flex-shrink: 0; margin-left: 16px; }
+.post-meta-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.post-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+.cat-badge {
+    font-size: 0.75rem;
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: var(--hover);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+.tag-badge {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
 
 /* Markdown 渲染样式 */
 .markdown-body { margin-top: 20px; }
@@ -144,6 +207,7 @@ main { flex: 1; }
 .markdown-body pre { background: var(--hover); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
 .markdown-body code { font-family: ui-monospace, monospace; background: var(--hover); padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
 .markdown-body pre code { padding: 0; background: none; }
+.markdown-body pre code.hljs { padding: 0; background: transparent; }
 .markdown-body blockquote { border-left: 3px solid var(--border); padding-left: 16px; color: var(--muted); margin: 16px 0; }
 .back-btn { display: inline-block; margin-bottom: 20px; cursor: pointer; color: var(--muted); font-size: 0.9rem; }
 .back-btn:hover { color: var(--text); }
@@ -161,6 +225,32 @@ footer {
 .stats { margin-bottom: 8px; }
 .divider { margin: 0 8px; }
 
+/* 右下角浮动按钮 */
+.float-actions {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 50;
+}
+.float-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: background 0.15s, transform 0.15s;
+}
+.float-btn:hover {
+    background: var(--hover);
+    transform: translateY(-1px);
+}
+
 /* 手机端适配 */
 @media (max-width: 600px) {
     .container { padding: 0 16px 24px; }
@@ -168,4 +258,5 @@ footer {
     .profile { flex-direction: column; align-items: flex-start; gap: 12px; }
     .post-item { flex-direction: column; }
     .post-date { margin-left: 0; margin-top: 4px; }
+    .float-actions { right: 14px; bottom: 14px; }
 }

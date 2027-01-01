@@ -16,6 +16,12 @@ updateClock();
 
 const contentEl = document.getElementById('content');
 
+// 当前列表筛选状态
+const filterState = {
+    posts: { category: '全部', tag: '全部' },
+    notes: { category: '全部', tag: '全部' }
+};
+
 // 2. 渲染视图函数
 function renderHome() {
     const socialLinks = SITE_CONFIG.social.map(s => `<a href="${s.url}" target="_blank">${s.name}</a>`).join('');
@@ -43,15 +49,62 @@ function renderProjects() {
 }
 
 function renderList(items, tabName) {
-    contentEl.innerHTML = items.map((item, index) => `
-        <div class="post-item" onclick="loadMarkdown('${item.file}', '${tabName}')">
-            <span class="post-title">${item.title}</span>
-            <span class="post-date">${item.date}</span>
+    const state = filterState[tabName];
+    const categories = ['全部', ...new Set(items.map(i => i.category).filter(Boolean))];
+    const tags = ['全部', ...new Set(items.flatMap(i => i.tags || []).filter(Boolean))];
+
+    const filtered = items.filter(item => {
+        const matchCat = state.category === '全部' || item.category === state.category;
+        const matchTag = state.tag === '全部' || (item.tags || []).includes(state.tag);
+        return matchCat && matchTag;
+    });
+
+    const catHtml = categories.map(c =>
+        `<button type="button" class="filter-chip ${state.category === c ? 'active' : ''}" onclick="setFilter('${tabName}', 'category', '${c.replace(/'/g, "\\'")}')">${c}</button>`
+    ).join('');
+
+    const tagHtml = tags.map(t =>
+        `<button type="button" class="filter-chip ${state.tag === t ? 'active' : ''}" onclick="setFilter('${tabName}', 'tag', '${t.replace(/'/g, "\\'")}')">${t === '全部' ? '全部' : '#' + t}</button>`
+    ).join('');
+
+    const listHtml = filtered.length
+        ? filtered.map(item => {
+            const tagsStr = (item.tags || []).map(t => `<span class="tag-badge">#${t}</span>`).join(' ');
+            const catStr = item.category ? `<span class="cat-badge">${item.category}</span>` : '';
+            return `
+                <div class="post-item" onclick="loadMarkdown('${item.file}', '${tabName}')">
+                    <div class="post-meta-left">
+                        <span class="post-title">${item.title}</span>
+                        <div class="post-badges">${catStr}${tagsStr}</div>
+                    </div>
+                    <span class="post-date">${item.date}</span>
+                </div>
+            `;
+        }).join('')
+        : `<p style="color:var(--muted);padding:16px 0;">当前筛选条件下暂无内容。</p>`;
+
+    contentEl.innerHTML = `
+        <div class="filter-bar">
+            <div class="filter-group">
+                <span class="filter-label">分类：</span>
+                ${catHtml}
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">标签：</span>
+                ${tagHtml}
+            </div>
         </div>
-    `).join('');
+        ${listHtml}
+    `;
 }
 
-// 3. 加载并解析 CommonMark (.md) 文件
+function setFilter(tabName, type, value) {
+    filterState[tabName][type] = value;
+    const items = tabName === 'posts' ? SITE_CONFIG.posts : SITE_CONFIG.notes;
+    renderList(items, tabName);
+}
+
+// 3. 加载并解析 CommonMark (.md) 文件 + 代码高亮
 async function loadMarkdown(filePath, backTab) {
     contentEl.innerHTML = `<p style="color:#666;">加载中...</p>`;
     try {
@@ -62,6 +115,11 @@ async function loadMarkdown(filePath, backTab) {
             <span class="back-btn" onclick="switchTab('${backTab}')">← 返回列表</span>
             <article class="markdown-body">${marked.parse(text)}</article>
         `;
+        if (window.hljs) {
+            contentEl.querySelectorAll('pre code').forEach(block => {
+                hljs.highlightElement(block);
+            });
+        }
     } catch (err) {
         contentEl.innerHTML = `
             <span class="back-btn" onclick="switchTab('${backTab}')">← 返回列表</span>
@@ -84,6 +142,27 @@ document.querySelectorAll('nav a').forEach(link => {
         e.preventDefault();
         switchTab(e.target.dataset.tab);
     });
+});
+
+// 5. 回到顶部 & 回到上次阅读位置
+const btnTop = document.getElementById('btn-scroll-top');
+const btnBackPos = document.getElementById('btn-back-pos');
+let lastSavedScrollY = 0;
+
+btnTop.addEventListener('click', () => {
+    const currentY = window.scrollY || window.pageYOffset;
+    if (currentY > 120) {
+        lastSavedScrollY = currentY;
+        btnBackPos.style.display = 'inline-block';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+btnBackPos.addEventListener('click', () => {
+    if (lastSavedScrollY > 0) {
+        window.scrollTo({ top: lastSavedScrollY, behavior: 'smooth' });
+        btnBackPos.style.display = 'none';
+    }
 });
 
 // 默认显示主页
