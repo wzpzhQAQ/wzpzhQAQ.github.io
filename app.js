@@ -4,6 +4,7 @@ document.getElementById('footer-text').textContent = `2026 - ${new Date().getFul
 
 // 1. 动态时钟
 function updateClock() {
+    const now = new Date();
     const y = now.getFullYear();
     const m = String(now.getMonth() + 1).padStart(2, '0');
     const d = String(now.getDate()).padStart(2, '0');
