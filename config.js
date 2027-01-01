@@ -31,25 +31,32 @@ const SITE_CONFIG = {
         }
     ],
 
-    // 技术博客列表（新增 category 和 tags）
+    // 博客列表（新增 category 和 tags）
     posts: [
         {
-            title: "Test some Shit",
+            title: "【2027】Happy New Year! 元旦快乐！",
+            date: "2027-1-1",
+            category: "日常生活",
+            tags: ["随笔","欢度节日"],
+            file: "posts/Happy_New_Year_for_2027.md"
+        },
+        {
+            title: "【建站测试-博客】Test some Shit(No file)",
             date: "2026-12-31",
-            category: "日常与折腾",
-            tags: ["博客", "随笔"],
-            file: "posts/hello-world.md"
-        }
+            category: "",
+            tags: [],
+            file: "posts/test.md"
+        },
     ],
 
     // 学习笔记列表（新增 category 和 tags）
     notes: [
         {
-            title: "Test some Shit",
+            title: "【建站测试-笔记】Test some Shit(No File)",
             date: "2026-12-31",
-            category: "算法与语言",
-            tags: ["C++", "OI", "基础"],
-            file: "notes/cpp-basics.md"
+            category: "",
+            tags: [],
+            file: "notes/test.md"
         }
     ]
 };
