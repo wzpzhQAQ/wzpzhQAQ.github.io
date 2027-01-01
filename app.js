@@ -1,16 +1,11 @@
 // 初始化页面标题与页脚
 document.getElementById('page-title').textContent = SITE_CONFIG.name;
-document.getElementById('footer-text').textContent = `© ${new Date().getFullYear()} ${SITE_CONFIG.name}`;
+document.getElementById('footer-text').textContent = `2026 - ${new Date().getFullYear()} ${SITE_CONFIG.name}'s blog`;
 
 // 1. 动态时钟
-// 1. 动态时钟（日期 + 时间）
 function updateClock() {
     const now = new Date();
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, '0');
-    const d = String(now.getDate()).padStart(2, '0');
-    const time = now.toLocaleTimeString('zh-CN', { hour12: false });
-    document.getElementById('live-clock').textContent = `${y}年${m}月${d}日 ${time}`;
+    document.getElementById('live-clock').textContent = now.toLocaleTimeString('zh-CN', { hour12: false });
 }
 setInterval(updateClock, 1000);
 updateClock();
